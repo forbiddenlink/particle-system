@@ -1,8 +1,10 @@
 :root {
+  /* Accent re-tints to the active preset (set from main.ts); neutral until then. */
+  --accent: #e8e8e8;
   /* Typography */
-  --font-display: "Chakra Petch", "Arial Narrow", sans-serif;
-  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Departure Mono", ui-monospace, monospace;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Departure Mono", ui-monospace, monospace;
 
   /* Type Scale - Refined */
   --text-display: 32px;
@@ -22,30 +24,31 @@
   --space-8: 48px;
 
   /* Layout calculations */
-  --controls-height: 44px;
-  --preset-row-offset: calc(var(--space-5) + var(--controls-height) + var(--space-3));
+  --topbar-h: 48px;
+  --footer-h: 48px;
+  --rail-l: 176px;
+  --rail-r: 240px;
 
-  /* Graphite neutrals (hue 125, near-zero chroma) with one electric lime accent.
-     The lime is the colour of the simulation itself: the default particles are
-     drawn in it, so the UI and the scene read as one instrument. */
-  --color-bg: oklch(0.16 0.006 125);
-  --color-surface-1: oklch(0.2 0.007 125 / 0.94);
-  --color-surface-2: oklch(0.27 0.008 125 / 0.7);
-  --color-surface-3: oklch(0.32 0.009 125 / 0.85);
-  --color-border: oklch(0.5 0.02 125 / 0.4);
-  --color-border-subtle: oklch(0.5 0.02 125 / 0.22);
-  --color-tick: oklch(0.55 0.03 125 / 0.55);
+  /* Graphite neutrals from the design brief; the accent comes from the active
+     preset (OKLCH L 0.82, C 0.16), so the interface re-tints to the effect. */
+  --color-bg: #0c0d0f;
+  --color-surface-1: #15171af2;
+  --color-surface-2: #1d2024;
+  --color-surface-3: #262a2f;
+  --color-border: #2a2d32;
+  --color-border-subtle: #2a2d32;
+  --color-tick: #5b6066;
 
-  --color-text: oklch(0.94 0.01 125);
-  --color-text-muted: oklch(0.74 0.012 125);
-  --color-text-subtle: oklch(0.6 0.012 125);
+  --color-text: #e7e8e4;
+  --color-text-muted: #8c9096;
+  --color-text-subtle: #8c9096;
 
-  --color-primary: oklch(0.9 0.21 124);
-  --color-primary-hover: oklch(0.95 0.17 124);
-  --color-primary-muted: oklch(0.9 0.21 124 / 0.14);
+  --color-primary: var(--accent);
+  --color-primary-hover: var(--accent);
+  --color-primary-muted: color-mix(in oklab, var(--accent) 16%, transparent);
   --color-primary-glow: transparent;
 
-  --color-success: oklch(0.9 0.21 124);
+  --color-success: var(--accent);
   --color-warning: oklch(0.85 0.14 100);
   --color-error: oklch(0.7 0.19 25);
 
@@ -57,9 +60,9 @@
   --color-category-weather: oklch(0.82 0.04 125);
 
   /* Surfaces — sharp, instrument-like radii; no glow */
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
   --radius-full: 9999px;
   --blur-panel: 0px;
   --shadow-panel: 0 10px 30px oklch(0.1 0.006 125 / 0.6);
@@ -103,6 +106,12 @@ canvas {
   z-index: 0;
 }
 
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/DepartureMono-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -138,104 +147,10 @@ canvas {
   pointer-events: auto;
 }
 
-#info {
-  top: var(--space-5);
-  left: var(--space-5);
-  max-width: 320px;
-}
-
-/* Signature detail: viewfinder crop-marks at the four corners of the identity panel */
-#info::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  pointer-events: none;
-  opacity: 0.55;
-  background:
-    linear-gradient(var(--color-primary), var(--color-primary)) 0 0 / 9px 1px no-repeat,
-    linear-gradient(var(--color-primary), var(--color-primary)) 0 0 / 1px 9px no-repeat,
-    linear-gradient(var(--color-primary), var(--color-primary)) 100% 0 / 9px 1px no-repeat,
-    linear-gradient(var(--color-primary), var(--color-primary)) 100% 0 / 1px 9px no-repeat,
-    linear-gradient(var(--color-primary), var(--color-primary)) 0 100% / 9px 1px no-repeat,
-    linear-gradient(var(--color-primary), var(--color-primary)) 0 100% / 1px 9px no-repeat,
-    linear-gradient(var(--color-primary), var(--color-primary)) 100% 100% / 9px 1px no-repeat,
-    linear-gradient(var(--color-primary), var(--color-primary)) 100% 100% / 1px 9px no-repeat;
-}
-
-#info h1 {
-  font-family: var(--font-display);
-  font-size: clamp(34px, 3.6vw, 48px);
-  font-weight: 700;
-  margin-bottom: var(--space-3);
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 0.95;
-}
-
-#info p {
-  font-size: var(--text-body);
-  line-height: 1.5;
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-2);
-}
-
-#info p:last-child {
-  margin-bottom: 0;
-}
-
-#active-preset {
-  margin-top: var(--space-3);
-}
-
-#active-preset-description {
-  font-size: var(--text-mono);
-  color: var(--color-text-muted);
-}
-
-#stats {
-  top: var(--space-5);
-  right: var(--space-5);
-  font-family: var(--font-mono);
-  font-size: var(--text-mono);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
 .stat-value {
   color: var(--color-success);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-/* Controls */
-#controls {
-  position: absolute;
-  bottom: var(--space-5);
-  left: var(--space-5);
-  right: 300px;
-  display: flex;
-  flex-wrap: nowrap;
-  gap: var(--space-2);
-  z-index: 100;
-  align-items: center;
-  overflow-x: auto;
-  pointer-events: auto;
-  background: var(--color-surface-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-3);
-  box-shadow: var(--shadow-panel);
-  scrollbar-width: none;
-}
-
-#controls::-webkit-scrollbar {
-  display: none;
-}
-
-#controls > * {
-  flex: 0 0 auto;
 }
 
 /* Button base — flat ghost, uppercase micro-label. Lime only when active. */
@@ -419,132 +334,6 @@ input[type="checkbox"]:focus-visible {
   outline-offset: 2px;
 }
 
-/* Presets */
-#presets {
-  position: absolute;
-  bottom: var(--preset-row-offset);
-  left: var(--space-5);
-  right: 300px;
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  z-index: 100;
-  overflow-x: auto;
-  padding-bottom: var(--space-1);
-  pointer-events: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-#presets::-webkit-scrollbar {
-  display: none;
-}
-
-#presets > * {
-  flex: 0 0 auto;
-}
-
-.preset-btn {
-  padding: 6px var(--space-3);
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  border: 1px solid var(--color-border-subtle);
-  background: var(--color-surface-1);
-  color: var(--color-text-muted);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition:
-    background var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Category indicator dot */
-.preset-btn::before {
-  content: "";
-  position: absolute;
-  left: var(--space-2);
-  top: 50%;
-  transform: translateY(-50%);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--category-color, var(--color-text-subtle));
-  opacity: 0.7;
-  transition: opacity var(--duration-fast) var(--ease-out);
-}
-
-.preset-btn[data-category="default"] { --category-color: var(--color-text-subtle); }
-.preset-btn[data-category="fire"] { --category-color: var(--color-category-fire); }
-.preset-btn[data-category="cosmic"] { --category-color: var(--color-category-cosmic); }
-.preset-btn[data-category="energy"] { --category-color: var(--color-category-energy); }
-.preset-btn[data-category="nature"] { --category-color: var(--color-category-nature); }
-.preset-btn[data-category="weather"] { --category-color: var(--color-category-weather); }
-
-/* Adjust padding for dot */
-.preset-btn {
-  padding-left: calc(var(--space-4) + 10px);
-}
-
-.preset-btn:hover {
-  background: var(--color-surface-3);
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
-
-.preset-btn:hover::before {
-  opacity: 1;
-}
-
-.preset-btn:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.preset-btn-active {
-  border-color: var(--color-primary);
-  background: var(--color-primary-muted);
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.preset-btn-active::before {
-  opacity: 1;
-}
-
-#site-links {
-  bottom: var(--space-5);
-  right: var(--space-5);
-  display: flex;
-  gap: var(--space-3);
-  align-items: center;
-  z-index: 100;
-  padding: var(--space-2) var(--space-4);
-}
-
-.site-link {
-  color: var(--color-text-muted);
-  text-decoration: none;
-  font-size: var(--text-caption);
-  font-weight: 500;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.site-link:hover,
-.site-link:focus-visible {
-  color: var(--color-text);
-}
-
-.site-link:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -555,19 +344,6 @@ input[type="checkbox"]:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* Scroll fade hints for presets */
-#presets::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 48px;
-  background: linear-gradient(to right, transparent, var(--color-bg));
-  pointer-events: none;
-  opacity: 0.6;
 }
 
 /* Error message */
@@ -624,110 +400,479 @@ input[type="checkbox"]:focus-visible {
   color: var(--color-primary);
 }
 
-/* Mobile adjustments */
-@media (max-width: 768px) {
-  :root {
-    --space-5: 16px;
-  }
-
-  #info {
-    top: calc(var(--space-4) + 40px);
-    left: var(--space-4);
-    right: var(--space-4);
-    max-width: none;
-  }
-
-  #info h1 {
-    font-size: 34px;
-  }
-
-  /* Top-right, one row, so it never sits under the controls bar. */
-  #stats {
-    top: var(--space-4);
-    right: var(--space-4);
-    flex-direction: row;
-    gap: var(--space-3);
-    padding: var(--space-1) var(--space-3);
-    background: var(--color-surface-1);
-    border: 1px solid var(--color-border-subtle);
-    backdrop-filter: blur(var(--blur-panel));
-    -webkit-backdrop-filter: blur(var(--blur-panel));
-    text-align: right;
-  }
-
-  /* The bar scrolls sideways here. Fade the right edge, and pad past the fade so
-     the last control is fully visible once scrolled to the end. */
-  #controls {
-    bottom: var(--space-4);
-    left: var(--space-4);
-    right: var(--space-4);
-    padding-right: var(--space-8);
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-  }
-
-  #presets {
-    bottom: var(--preset-row-offset);
-    left: var(--space-4);
-    right: var(--space-4);
-  }
-
-  #presets::after {
-    width: 32px;
-  }
-
-  #site-links {
-    left: var(--space-4);
-    right: var(--space-4);
-    top: auto;
-    bottom: calc(var(--preset-row-offset) + 48px);
-    padding: var(--space-2) var(--space-3);
-    gap: var(--space-3);
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .site-link {
-    font-size: var(--text-caption);
-  }
-
-  .control-group {
-    padding: var(--space-2) var(--space-3);
-  }
-
-  .preset-btn {
-    padding: var(--space-2) var(--space-3);
-    padding-left: calc(var(--space-3) + 10px);
-  }
-}
-
-/* Very small screens */
-@media (max-width: 480px) {
-  #info h1 {
-    font-size: 30px;
-  }
-
-  #info p {
-    font-size: var(--text-caption);
-  }
-
-  .btn {
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-caption);
-  }
-
-  input[type="range"] {
-    width: 80px;
-  }
-
-  .control-value {
-    min-width: 44px;
-    font-size: var(--text-caption);
-  }
-}
-
 .control-note {
   color: var(--color-text-muted);
   font-size: 10px;
   white-space: nowrap;
+}
+
+/* ---- Workbench layout: frame strip left, canvas centre, mixer right ---- */
+.panel {
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#info {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 360px 0 var(--space-4);
+  background: var(--color-surface-1);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  z-index: 110;
+}
+
+#info h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+#info p {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+#active-preset-description {
+  flex: 1 1 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+#motion-note {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  white-space: normal;
+}
+
+#stats {
+  top: 0;
+  right: var(--space-4);
+  height: var(--topbar-h);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  z-index: 111;
+  display: flex;
+}
+
+/* Frame strip: a contact sheet of numbered film frames. */
+#presets {
+  position: absolute;
+  top: var(--topbar-h);
+  bottom: var(--footer-h);
+  left: 0;
+  width: var(--rail-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  overflow-y: auto;
+  background: var(--color-surface-1);
+  border-right: 1px solid var(--color-border);
+  pointer-events: auto;
+  scrollbar-width: thin;
+  z-index: 100;
+}
+
+.preset-btn {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 0 0 var(--space-2);
+  text-align: left;
+  font-family: var(--font-sans);
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  overflow: hidden;
+  --hue: 124;
+}
+
+.preset-btn::before {
+  display: none;
+}
+
+.preset-btn[data-hue="fireworks"] { --hue: 55; }
+.preset-btn[data-hue="nebula"] { --hue: 305; }
+.preset-btn[data-hue="lightning"] { --hue: 215; }
+.preset-btn[data-hue="portal"] { --hue: 275; }
+.preset-btn[data-hue="fireflies"] { --hue: 105; }
+.preset-btn[data-hue="snowfall"] { --hue: 235; }
+.preset-btn[data-hue="energy"] { --hue: 190; }
+.preset-btn[data-hue="toxic"] { --hue: 140; }
+.preset-btn[data-hue="blackhole"] { --hue: 20; }
+.preset-btn[data-hue="aurora"] { --hue: 165; }
+.preset-btn[data-hue="supernova"] { --hue: 35; }
+
+/* Edge code, like the rebate markings along a film frame. */
+.frame-code {
+  padding: 3px var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  background:
+    repeating-linear-gradient(90deg, var(--color-border) 0 6px, transparent 6px 12px) bottom / 100% 2px no-repeat;
+}
+
+/* Paused poster in the preset's own hue; only the active frame moves. */
+.frame-art {
+  height: 40px;
+  margin: 0 var(--space-2);
+  background:
+    radial-gradient(circle at 24% 62%, oklch(0.82 0.16 var(--hue)) 0 2px, transparent 3px),
+    radial-gradient(circle at 48% 30%, oklch(0.82 0.16 var(--hue)) 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 70%, oklch(0.82 0.16 var(--hue)) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 36%, oklch(0.82 0.16 var(--hue)) 0 1.5px, transparent 2.5px),
+    radial-gradient(ellipse at 50% 55%, oklch(0.4 0.1 var(--hue) / 0.6), transparent 70%),
+    #0c0d0f;
+  background-size: 100% 100%;
+}
+
+.frame-name {
+  padding: 0 var(--space-2);
+  font-size: var(--text-body);
+  font-weight: 500;
+}
+
+.preset-btn:hover {
+  background: var(--color-surface-3);
+  color: var(--color-text);
+}
+
+.preset-btn-active {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--color-text);
+  background: var(--color-surface-2);
+}
+
+.preset-btn-active .frame-code {
+  color: var(--accent);
+}
+
+.preset-btn-active .frame-art {
+  animation: frame-drift 3s ease-in-out infinite alternate;
+}
+
+@keyframes frame-drift {
+  to {
+    background-position: 6px -4px, -5px 5px, 4px -6px, -6px 3px, 0 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preset-btn-active .frame-art,
+  .btn.recording {
+    animation: none;
+  }
+}
+
+/* Mixer: force faders with numeric tops. */
+#mixer {
+  position: absolute;
+  top: var(--topbar-h);
+  bottom: var(--footer-h);
+  right: 0;
+  width: var(--rail-r);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-3);
+  background: var(--color-surface-1);
+  border-left: 1px solid var(--color-border);
+  pointer-events: auto;
+  z-index: 100;
+}
+
+.channel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: var(--space-2);
+  max-height: 360px;
+}
+
+.channel output {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+}
+
+.channel label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+#mixer input[type="range"] {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 24px;
+  height: 100%;
+  min-height: 96px;
+  background:
+    linear-gradient(to top, var(--color-primary) var(--slider-progress), var(--color-surface-3) var(--slider-progress))
+      center / 4px 100% no-repeat;
+}
+
+#mixer input[type="range"]::-webkit-slider-thumb {
+  width: 20px;
+  height: 6px;
+  border-radius: 1px;
+}
+
+#mixer input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 6px;
+}
+
+/* Action bar between the rails */
+#controls {
+  position: absolute;
+  bottom: var(--footer-h);
+  left: var(--rail-l);
+  right: var(--rail-r);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-1);
+  border-top: 1px solid var(--color-border);
+  pointer-events: auto;
+  z-index: 100;
+}
+
+.btn,
+.text-input {
+  min-height: 32px;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.control-group {
+  border-left: 0;
+  padding: 0 var(--space-2);
+}
+
+.control-group label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* Footer: install strip and site links */
+#footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--footer-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--space-4);
+  background: var(--color-surface-1);
+  border-top: 1px solid var(--color-border);
+  pointer-events: auto;
+  z-index: 110;
+}
+
+#install {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+#install-snippet {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#site-links {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.site-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  text-decoration: none;
+}
+
+.site-link:hover,
+.site-link:focus-visible {
+  color: var(--color-text);
+}
+
+.site-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 390: strip becomes a bottom carousel, the mixer a compact row of faders. */
+@media (max-width: 1100px) {
+  #info .tagline {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --topbar-h: 40px;
+    --footer-h: 72px;
+  }
+
+  #info {
+    gap: var(--space-3);
+    padding-right: var(--space-4);
+  }
+
+  #info h1 {
+    font-size: 24px;
+  }
+
+  #info #active-preset,
+  #info #active-preset-description,
+  #info .tagline {
+    display: none;
+  }
+
+  #stats {
+    top: var(--topbar-h);
+    left: 0;
+    right: 0;
+    height: 24px;
+    padding: 0 var(--space-4);
+    background: var(--color-surface-1);
+    border-bottom: 1px solid var(--color-border);
+    gap: var(--space-3);
+    z-index: 100;
+  }
+
+  #footer {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+  }
+
+  #install-snippet {
+    font-size: 11px;
+  }
+
+  #site-links {
+    justify-content: space-between;
+  }
+
+  #presets {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--footer-h));
+    width: auto;
+    height: 112px;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .preset-btn {
+    width: 104px;
+    flex: 0 0 104px;
+    align-content: start;
+  }
+
+  .preset-btn-active {
+    box-shadow: inset 0 3px 0 var(--accent);
+  }
+
+  #mixer {
+    top: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    bottom: calc(var(--footer-h) + 112px);
+    height: 144px;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-2) var(--space-4);
+    justify-content: space-around;
+  }
+
+  #controls {
+    left: 0;
+    right: 0;
+    bottom: calc(var(--footer-h) + 112px + 144px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  #controls > * {
+    flex: 0 0 auto;
+  }
+
+  .text-input {
+    width: 5rem;
+  }
+
+  #mixer input[type="range"] {
+    min-height: 40px;
+  }
 }

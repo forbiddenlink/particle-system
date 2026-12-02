@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -26,6 +26,7 @@
     <meta name="author" content="Nova Particles Team" />
 
     <!-- Icons -->
+    <link rel="preload" href="/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="apple-touch-icon" href="/icon.png" />
 
@@ -37,7 +38,7 @@
     />
     <meta
       property="og:description"
-      content="Interactive 3D particle simulation powered by WebGPU. 1 million+ particles in your browser."
+      content="Interactive 3D particle simulation on WebGPU with a WebGL2 fallback. Eleven presets, live forces, share links and WebM capture."
     />
     <meta property="og:image" content="https://novaparticles.com/og-image.jpg" />
     <meta property="og:url" content="https://novaparticles.com/" />
@@ -56,8 +57,8 @@
 
     <main id="main-content" tabindex="-1">
       <div id="info" class="panel">
-        <h1>Nova Particles</h1>
-        <p>Next-gen particle system powered by WebGPU compute shaders.</p>
+        <h1>NOVA<span class="sr-only"> Particles</span></h1>
+        <p class="tagline">GPU particle engine, WebGL2 fallback.</p>
         <p>
           Simulating
           <span id="particle-count" class="stat-value" aria-live="polite">0</span>
@@ -108,7 +109,14 @@
         </div>
 
         <div class="control-group">
-          <label for="gravity-slider">Gravity</label>
+          <label for="trails-checkbox">Trails</label>
+          <input type="checkbox" id="trails-checkbox" />
+        </div>
+      </div>
+
+      <div id="mixer" role="group" aria-label="Force mixer">
+        <div class="channel">
+          <output id="gravity-readout" for="gravity-slider">0</output>
           <input
             type="range"
             id="gravity-slider"
@@ -118,10 +126,10 @@
             step="0.1"
             aria-label="Gravity"
           />
+          <label for="gravity-slider">Gravity</label>
         </div>
-
-        <div class="control-group">
-          <label for="drag-slider">Drag</label>
+        <div class="channel">
+          <output id="drag-readout" for="drag-slider">0</output>
           <input
             type="range"
             id="drag-slider"
@@ -131,10 +139,10 @@
             step="0.01"
             aria-label="Drag"
           />
+          <label for="drag-slider">Drag</label>
         </div>
-
-        <div class="control-group">
-          <label for="wind-slider">Wind</label>
+        <div class="channel">
+          <output id="wind-readout" for="wind-slider">0</output>
           <input
             type="range"
             id="wind-slider"
@@ -144,10 +152,10 @@
             step="0.5"
             aria-label="Wind"
           />
+          <label for="wind-slider">Wind</label>
         </div>
-
-        <div class="control-group">
-          <label for="vortex-slider">Vortex</label>
+        <div class="channel">
+          <output id="vortex-readout" for="vortex-slider">0</output>
           <input
             type="range"
             id="vortex-slider"
@@ -157,34 +165,36 @@
             step="0.5"
             aria-label="Vortex"
           />
-        </div>
-
-        <div class="control-group">
-          <label for="trails-checkbox">Trails</label>
-          <input type="checkbox" id="trails-checkbox" />
+          <label for="vortex-slider">Vortex</label>
         </div>
       </div>
 
       <div id="presets" role="group" aria-label="Effect presets">
-        <button id="preset-default" class="preset-btn" data-category="default">Default</button>
-        <button id="preset-fireworks" class="preset-btn" data-category="fire">Fireworks</button>
-        <button id="preset-nebula" class="preset-btn" data-category="cosmic">Nebula</button>
-        <button id="preset-lightning" class="preset-btn" data-category="energy">Lightning</button>
-        <button id="preset-portal" class="preset-btn" data-category="cosmic">Portal</button>
-        <button id="preset-fireflies" class="preset-btn" data-category="nature">Fireflies</button>
-        <button id="preset-snowfall" class="preset-btn" data-category="weather">Snowfall</button>
-        <button id="preset-energy" class="preset-btn" data-category="energy">Energy</button>
-        <button id="preset-toxic" class="preset-btn" data-category="nature">Toxic</button>
-        <button id="preset-blackhole" class="preset-btn" data-category="cosmic">Black Hole</button>
-        <button id="preset-aurora" class="preset-btn" data-category="weather">Aurora</button>
-        <button id="preset-supernova" class="preset-btn" data-category="fire">Supernova</button>
+        <button id="preset-default" class="preset-btn" data-category="default" data-hue="default"><span class="frame-code" aria-hidden="true">NOVA 01</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Default</span></button>
+        <button id="preset-fireworks" class="preset-btn" data-category="fire" data-hue="fireworks"><span class="frame-code" aria-hidden="true">NOVA 02</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Fireworks</span></button>
+        <button id="preset-nebula" class="preset-btn" data-category="cosmic" data-hue="nebula"><span class="frame-code" aria-hidden="true">NOVA 03</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Nebula</span></button>
+        <button id="preset-lightning" class="preset-btn" data-category="energy" data-hue="lightning"><span class="frame-code" aria-hidden="true">NOVA 04</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Lightning</span></button>
+        <button id="preset-portal" class="preset-btn" data-category="cosmic" data-hue="portal"><span class="frame-code" aria-hidden="true">NOVA 05</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Portal</span></button>
+        <button id="preset-fireflies" class="preset-btn" data-category="nature" data-hue="fireflies"><span class="frame-code" aria-hidden="true">NOVA 06</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Fireflies</span></button>
+        <button id="preset-snowfall" class="preset-btn" data-category="weather" data-hue="snowfall"><span class="frame-code" aria-hidden="true">NOVA 07</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Snowfall</span></button>
+        <button id="preset-energy" class="preset-btn" data-category="energy" data-hue="energy"><span class="frame-code" aria-hidden="true">NOVA 08</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Energy</span></button>
+        <button id="preset-toxic" class="preset-btn" data-category="nature" data-hue="toxic"><span class="frame-code" aria-hidden="true">NOVA 09</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Toxic</span></button>
+        <button id="preset-blackhole" class="preset-btn" data-category="cosmic" data-hue="blackhole"><span class="frame-code" aria-hidden="true">NOVA 10</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Black Hole</span></button>
+        <button id="preset-aurora" class="preset-btn" data-category="weather" data-hue="aurora"><span class="frame-code" aria-hidden="true">NOVA 11</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Aurora</span></button>
+        <button id="preset-supernova" class="preset-btn" data-category="fire" data-hue="supernova"><span class="frame-code" aria-hidden="true">NOVA 12</span><span class="frame-art" aria-hidden="true"></span><span class="frame-name">Supernova</span></button>
       </div>
 
-      <nav id="site-links" class="panel" aria-label="Site links">
-        <a class="site-link" href="/about/index.html">About</a>
-        <a class="site-link" href="/contact/index.html">Contact</a>
-        <a class="site-link" href="/privacy-policy/index.html">Privacy Policy</a>
-      </nav>
+      <footer id="footer">
+        <div id="install">
+          <code id="install-snippet">$ pnpm add @nova-particles/core three</code>
+          <button id="copy-install-btn" class="btn" type="button">Copy</button>
+        </div>
+        <nav id="site-links" aria-label="Site links">
+          <a class="site-link" href="/about/index.html">About</a>
+          <a class="site-link" href="/contact/index.html">Contact</a>
+          <a class="site-link" href="/privacy-policy/index.html">Privacy Policy</a>
+        </nav>
+      </footer>
 
       <section class="sr-only" aria-label="Detailed demo description">
         <h2>About this particle demo</h2>
