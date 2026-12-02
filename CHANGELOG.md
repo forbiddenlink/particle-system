@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/forbiddenlink/particle-system/compare/v1.1.1...v1.2.0) (2026-12-02)
+
+
+### Features
+
+* **web:** workbench redesign with preset frame strip ([#95](https://github.com/forbiddenlink/particle-system/issues/95)) ([c0e79d5](https://github.com/forbiddenlink/particle-system/commit/c0e79d5343dd96ef6eee9e607114a67b2f796b0f))
+
 ## [1.1.1](https://github.com/forbiddenlink/particle-system/compare/v1.1.0...v1.1.1) (2026-11-27)
 
 
