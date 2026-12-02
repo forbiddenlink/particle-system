@@ -9,6 +9,7 @@ import {
   sampleOpaquePoints,
   type Point3,
 } from "@nova-particles/core";
+import { ACCENT_C, ACCENT_L, INSTALL_SNIPPET, PRESET_HUES } from "./accent.js";
 import { applyPreset } from "./presets/AdvancedPresets.js";
 import {
   FailureStreak,
@@ -289,6 +290,12 @@ function updateSliderProgress(slider: HTMLInputElement): void {
   const value = parseFloat(slider.value);
   const progress = ((value - min) / (max - min)) * 100;
   slider.style.setProperty("--slider-progress", `${progress}%`);
+  // Mixer channels show their value as a numeric readout above the fader.
+  const readout = document.getElementById(slider.id.replace("-slider", "-readout"));
+  if (readout) {
+    const decimals = (slider.step.split(".")[1] ?? "").length;
+    readout.textContent = value.toFixed(decimals);
+  }
 }
 
 // Initialize all slider progress fills
@@ -315,6 +322,13 @@ function setActivePresetButton(button: HTMLElement | null): void {
   if (button && button instanceof HTMLButtonElement) {
     currentPresetButton = button;
     currentPresetButton.classList.add("preset-btn-active");
+    // Re-tint the interface to the effect: the frame carries the OKLCH hue.
+    const hue = PRESET_HUES[button.dataset.hue ?? ""];
+    if (hue !== undefined) {
+      const root = document.documentElement.style;
+      root.setProperty("--accent-h", String(hue));
+      root.setProperty("--accent", `oklch(${ACCENT_L} ${ACCENT_C} ${hue})`);
+    }
   } else {
     currentPresetButton = null;
   }
@@ -1102,6 +1116,20 @@ shareBtn.addEventListener("click", async () => {
   }
   window.setTimeout(() => {
     shareBtn.textContent = original;
+  }, 1500);
+});
+
+// --- Install snippet copy ------------------------------------------------
+const copyInstallBtn = document.getElementById("copy-install-btn") as HTMLButtonElement;
+copyInstallBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(INSTALL_SNIPPET);
+    copyInstallBtn.textContent = "Copied";
+  } catch {
+    copyInstallBtn.textContent = "Copy failed";
+  }
+  window.setTimeout(() => {
+    copyInstallBtn.textContent = "Copy";
   }, 1500);
 });
 
