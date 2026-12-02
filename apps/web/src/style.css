@@ -858,14 +858,8 @@ input[type="checkbox"]:focus-visible {
     left: 0;
     right: 0;
     bottom: calc(var(--footer-h) + 112px + 144px);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
     padding: var(--space-2) var(--space-3);
-  }
-
-  #controls > * {
-    flex: 0 0 auto;
   }
 
   .text-input {
