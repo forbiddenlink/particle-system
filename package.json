@@ -1,6 +1,6 @@
 {
   "name": "particle-system",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "3D particle system with WebGPU compute shaders and a WebGL2 fallback, presets, pointer forces, audio reactivity, trails, and recording",
   "author": "Nova Particles Team",
