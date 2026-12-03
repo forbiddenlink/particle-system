@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/forbiddenlink/particle-system/compare/v1.2.0...v1.3.0) (2026-12-03)
+
+
+### Features
+
+* add Sentry error reporting ([#97](https://github.com/forbiddenlink/particle-system/issues/97)) ([09ed037](https://github.com/forbiddenlink/particle-system/commit/09ed0375de125cd160c180ee712c35c07c5442c0))
+
 ## [1.2.0](https://github.com/forbiddenlink/particle-system/compare/v1.1.1...v1.2.0) (2026-12-02)
 
 
