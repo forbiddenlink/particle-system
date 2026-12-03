@@ -10,6 +10,7 @@ import {
   type Point3,
 } from "@nova-particles/core";
 import { ACCENT_C, ACCENT_L, INSTALL_SNIPPET, PRESET_HUES } from "./accent.js";
+import { initSentry } from "./sentry";
 import { applyPreset } from "./presets/AdvancedPresets.js";
 import {
   FailureStreak,
@@ -1315,3 +1316,6 @@ init().catch((error: unknown) => {
   backendEl.textContent = "None";
   failApp(describeInitFailure(error instanceof Error ? error.message : String(error)));
 });
+
+// Error reporting loads after startup and stays off unless VITE_SENTRY_DSN is set.
+window.setTimeout(initSentry, 1500);
