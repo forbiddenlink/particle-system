@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/forbiddenlink/particle-system/compare/v1.3.1...v1.4.0) (2026-12-16)
+
+
+### Features
+
+* **seo:** add llms.txt for AI search ([#101](https://github.com/forbiddenlink/particle-system/issues/101)) ([140fc5f](https://github.com/forbiddenlink/particle-system/commit/140fc5fb19750b00fbe47b0225dc95b158b6202a))
+
+
+### Bug Fixes
+
+* **deps:** patch vite and semver advisories ([#103](https://github.com/forbiddenlink/particle-system/issues/103)) ([27837e7](https://github.com/forbiddenlink/particle-system/commit/27837e7dc8bf6666141a29680a1984ad9cf6f63d))
+
 ## [1.3.1](https://github.com/forbiddenlink/particle-system/compare/v1.3.0...v1.3.1) (2026-12-07)
 
 
