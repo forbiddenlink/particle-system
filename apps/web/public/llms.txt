@@ -1,0 +1,14 @@
+# Nova Particles
+
+> A GPU particle system for the browser, running particle simulation in WebGPU compute shaders with a WebGL2 fallback in the demo app.
+
+Nova Particles is a particle engine built with Three.js and WebGPU, using compute shaders written with TSL (the Three.js Shading Language). The demo app offers emitter shapes, forces, presets, pointer forces, audio reactivity, trails, and shareable configuration links.
+
+## Product
+- [Nova Particles demo](https://particle-system-web.vercel.app/): interactive particle editor and demo app
+- [About](https://particle-system-web.vercel.app/about/): what Nova Particles is and how it is built
+- [Contact](https://particle-system-web.vercel.app/contact/): how to get in touch
+
+## Optional
+- [Source code on GitHub](https://github.com/forbiddenlink/particle-system): repository, roadmap issues and library usage (@nova-particles/core)
+- [Privacy policy](https://particle-system-web.vercel.app/privacy-policy/): how the site handles data
