@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/forbiddenlink/particle-system/compare/v1.4.0...v1.4.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **dev:** point root lint at biome, the repo's actual linter ([#104](https://github.com/forbiddenlink/particle-system/issues/104)) ([3a09416](https://github.com/forbiddenlink/particle-system/commit/3a094163c305eb14a0ce762de9921b61254bc27b))
+
 ## [1.4.0](https://github.com/forbiddenlink/particle-system/compare/v1.3.1...v1.4.0) (2026-12-16)
 
 
