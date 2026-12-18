@@ -10,7 +10,7 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "preview": "pnpm --filter @nova-particles/web preview",
-    "lint": "pnpm -r lint",
+    "lint": "biome lint .",
     "typecheck": "pnpm -r typecheck",
     "clean": "pnpm -r clean",
     "biome:check": "biome check .",
