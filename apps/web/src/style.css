@@ -1,4 +1,6 @@
 :root {
+  /* The UI is dark only: without this the browser draws light scrollbars and checkboxes. */
+  color-scheme: dark;
   /* Accent re-tints to the active preset (set from main.ts); neutral until then. */
   --accent: #e8e8e8;
   /* Typography */
