@@ -13,6 +13,7 @@ import { ACCENT_C, ACCENT_L, INSTALL_SNIPPET, PRESET_HUES } from "./accent.js";
 import { initSentry } from "./sentry";
 import { applyPreset } from "./presets/AdvancedPresets.js";
 import {
+  openAreaOffset,
   FailureStreak,
   FrameClock,
   type WebGLLimits,
@@ -883,13 +884,34 @@ for (const config of presetConfigs) {
   });
 }
 
+// On narrow screens the panels stack over the lower half of the full-window canvas, so the middle
+// of the scene sits behind them. Shift the view until it lands in the middle of the open area.
+const stackedPanels = window.matchMedia("(max-width: 820px)");
+
+function frameScene(): void {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  camera.aspect = width / height;
+  const top = document.getElementById("stats")?.getBoundingClientRect().bottom;
+  const bottom = document.getElementById("controls")?.getBoundingClientRect().top;
+  if (stackedPanels.matches && top !== undefined && bottom !== undefined) {
+    camera.setViewOffset(width, height, 0, openAreaOffset(height, top, bottom), width, height);
+  } else {
+    camera.clearViewOffset();
+  }
+  camera.updateProjectionMatrix();
+}
+
 // Handle resize
 window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  frameScene();
   renderer.setSize(window.innerWidth, window.innerHeight);
   applyPixelRatio();
 });
+
+// The controls wrap onto more rows as fonts load and labels change, which moves the open area.
+const controlsPanel = document.getElementById("controls");
+if (controlsPanel) new ResizeObserver(frameScene).observe(controlsPanel);
 
 // GPU limits for the WebGL2 fallback, known once the renderer has initialised.
 let webglLimits: WebGLLimits | null = null;
