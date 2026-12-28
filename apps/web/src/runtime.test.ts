@@ -10,6 +10,7 @@ import {
   MAX_FRAME_DT,
   clampDelta,
   describeBackend,
+  openAreaOffset,
 } from "./runtime";
 
 describe("describeBackend", () => {
@@ -156,5 +157,17 @@ describe("trailsSupported", () => {
   it("allows trails on WebGPU only", () => {
     expect(trailsSupported("webgpu")).toBe(true);
     expect(trailsSupported("webgl")).toBe(false);
+  });
+});
+
+describe("openAreaOffset", () => {
+  it("shifts the view so its middle sits in the open area on a phone", () => {
+    const offset = openAreaOffset(844, 64, 356);
+    expect(844 / 2 - offset).toBe((64 + 356) / 2);
+  });
+
+  it("leaves the view alone when the open area is centred or missing", () => {
+    expect(openAreaOffset(800, 100, 700)).toBe(0);
+    expect(openAreaOffset(500, 64, 40)).toBe(0);
   });
 });

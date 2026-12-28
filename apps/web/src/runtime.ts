@@ -158,3 +158,12 @@ export function describeInitFailure(message: string): string {
   }
   return message;
 }
+
+/**
+ * How far down to shift a full-window view, in pixels, so its middle lands in the middle of the
+ * area left open between `top` and `bottom`. Zero when the panels leave no open area.
+ */
+export function openAreaOffset(height: number, top: number, bottom: number): number {
+  if (bottom <= top) return 0;
+  return Math.round(height / 2 - (top + bottom) / 2);
+}
