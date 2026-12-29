@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.2](https://github.com/forbiddenlink/particle-system/compare/v1.4.1...v1.4.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **web:** show the particles on phones and tablets ([#107](https://github.com/forbiddenlink/particle-system/issues/107)) ([38864de](https://github.com/forbiddenlink/particle-system/commit/38864def563f80a2aaff949dbd2327bcce4003cd))
+* **web:** use dark browser controls ([#109](https://github.com/forbiddenlink/particle-system/issues/109)) ([47f10e6](https://github.com/forbiddenlink/particle-system/commit/47f10e62f65177d55125c42f54f87f9aa06562b5))
+
 ## [1.4.1](https://github.com/forbiddenlink/particle-system/compare/v1.4.0...v1.4.1) (2026-12-18)
 
 
