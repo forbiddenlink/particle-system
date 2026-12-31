@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.3](https://github.com/forbiddenlink/particle-system/compare/v1.4.2...v1.4.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **a11y:** underline links inside paragraphs ([#110](https://github.com/forbiddenlink/particle-system/issues/110)) ([3130664](https://github.com/forbiddenlink/particle-system/commit/313066413151cfa55cae07c5f1817a5b8c5adc18))
+
 ## [1.4.2](https://github.com/forbiddenlink/particle-system/compare/v1.4.1...v1.4.2) (2026-12-28)
 
 
